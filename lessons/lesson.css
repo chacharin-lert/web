@@ -1,0 +1,119 @@
+/* ==========================================================================
+   Lesson content pages (standalone, no nav/footer)
+
+   Loaded together with ../css/style.css, which must come first — it defines
+   the shared design tokens (--fb-blue, --radius-md, etc.) and base
+   components (.section-inner, .section-title, .lead-text, .subheading,
+   .btn, .badge) that these rules build on.
+   ========================================================================== */
+.lesson-page { padding: clamp(32px, 6vw, 56px) 0 clamp(64px, 10vw, 120px); }
+
+.lesson-back {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-weight: 700;
+  font-size: 0.95rem;
+  color: var(--fb-blue);
+  margin-bottom: 28px;
+}
+.lesson-back:hover { text-decoration: underline; }
+
+.lesson-content { max-width: 76ch; }
+
+.lesson-content h2.subheading:first-child { margin-top: 8px; }
+
+.lesson-content h3 {
+  font-size: clamp(1.05rem, 1.6vw, 1.2rem);
+  font-weight: 700;
+  color: var(--navy);
+  margin: 32px 0 12px;
+}
+
+.lesson-content ul {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin: 4px 0 20px;
+}
+.lesson-content ul li {
+  position: relative;
+  padding-left: 24px;
+}
+.lesson-content ul li::before {
+  content: "";
+  position: absolute;
+  left: 4px;
+  top: 11px;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--fb-blue);
+}
+
+.lesson-note {
+  background: var(--tint);
+  border-left: 4px solid var(--fb-blue);
+  border-radius: var(--radius-sm);
+  padding: 16px 20px;
+  font-weight: 700;
+  color: var(--fb-blue-dark);
+  margin: 8px 0 32px;
+}
+
+.lesson-image {
+  width: 100%;
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-sm);
+  margin: 8px 0 24px;
+}
+
+.video-embed {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  border-radius: var(--radius-md);
+  overflow: hidden;
+  box-shadow: var(--shadow-sm);
+  background: var(--tint);
+  margin: 8px 0 40px;
+}
+.video-embed iframe {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  border: 0;
+}
+
+.appendix-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 20px;
+  margin-top: 24px;
+}
+.appendix-item {
+  background: var(--tint);
+  border-radius: var(--radius-md);
+  padding: 20px 22px;
+}
+.appendix-item h3 { margin: 0 0 8px; }
+.appendix-item a { color: var(--fb-blue); font-weight: 700; word-break: break-word; }
+.appendix-item a:hover { text-decoration: underline; }
+
+.video-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin: 0 0 28px;
+}
+.video-links a {
+  background: var(--tint);
+  color: var(--fb-blue-dark);
+  font-weight: 700;
+  font-size: 0.9rem;
+  padding: 8px 16px;
+  border-radius: 999px;
+  transition: background 0.2s ease;
+}
+.video-links a:hover { background: var(--tint-strong); }

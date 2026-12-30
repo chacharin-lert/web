@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Basic Python for Arduino | ชัชรินทร์ chacharin</title>
+<meta name="description" content="Innovedex Lesson: Basic Python for Arduino — an 11-chapter hands-on course covering Python fundamentals, GUI with tkinter, PyFirmata, and controlling LEDs, servos, and sensors on Arduino.">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://chacharin.info/lessons/python-arduino.html">
+
+<link rel="icon" type="image/x-icon" href="../assets/icons/favicon.ico">
+<link rel="icon" type="image/png" sizes="32x32" href="../assets/icons/favicon-32x32.png">
+<link rel="apple-touch-icon" sizes="180x180" href="../assets/icons/apple-touch-icon.png">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=Sarabun:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+<link rel="stylesheet" href="../css/style.css">
+<link rel="stylesheet" href="lesson.css">
+</head>
+<body>
+
+<main id="main" class="lesson-page">
+  <div class="section-inner">
+    <a class="lesson-back" href="../index.html#lessons">&larr; Back to chacharin.info</a>
+
+    <h1 class="section-title">Basic Python for Arduino</h1>
+    <p class="lead-text" lang="th">พื้นฐานไพธอนเพื่อการใช้งานบอร์ดอาร์ดูอิโน่</p>
+
+    <div class="lesson-content">
+      <div class="hero-actions">
+        <a class="btn btn-primary" href="https://www.chacharin.info/_files/ugd/5b6d8d_3e92576779e247828531af004de8863a.pdf" target="_blank" rel="noopener">📄 ดาวน์โหลดเอกสาร</a>
+        <a class="btn btn-ghost" href="https://github.com/chacharin/python_arduino_101" target="_blank" rel="noopener">💻 ไฟล์ประกอบบทเรียน</a>
+      </div>
+
+      <p class="lesson-note">"ผมหวังเป็นอย่างยิ่งว่า คอร์สนี้จะเป็นประโยชน์ต่อการศึกษาการเขียนโปรแกรมควบคุมหุ่นยนต์ด้วยภาษาไพธอนของท่านนะครับ"<br>&mdash; ชัชรินทร์ เลิศยศบดินทร์</p>
+
+      <h2 class="subheading">วิดีโอประกอบบทเรียน</h2>
+
+      <h3>บทที่ 1 ติดตั้ง Python</h3>
+      <p>ขั้นตอนการติดตั้ง Python Version 3.9 โดยให้ดาวน์โหลดไฟล์ Installer จากลิงก์ดังต่อไปนี้</p>
+      <div class="video-links">
+        <a href="https://www.python.org/ftp/python/3.9.0/python-3.9.0-amd64.exe" target="_blank" rel="noopener">⬇ ดาวน์โหลด Python 3.9</a>
+        <a href="https://drive.google.com/file/d/1IaUGOk8Rr2wrWAqaFOmiN3h7GnKvbs7C/view?usp=sharing" target="_blank" rel="noopener">▶ คลิ๊กที่นี่</a>
+      </div>
+
+      <h3>บทที่ 2 โครงสร้างของภาษา Python</h3>
+      <div class="video-links">
+        <a href="https://drive.google.com/file/d/1IXpBTw6i4X20mHINEO2Crj4D0k4rAJsd/view?usp=sharing" target="_blank" rel="noopener">▶ ตอนที่ 1 Script</a>
+        <a href="https://drive.google.com/file/d/1IWln5dfOMZIuJ6sJtqeYPQptuNHLozFV/view?usp=sharing" target="_blank" rel="noopener">▶ ตอนที่ 2 Comment</a>
+        <a href="https://drive.google.com/file/d/1IVrskzxu73lL26rMzn-YG5KrACJiutp_/view?usp=sharing" target="_blank" rel="noopener">▶ ตอนที่ 3 Statement</a>
+        <a href="https://drive.google.com/file/d/1IV0zDDiK5leYkhxg9TQPMqWuN9zcMlBA/view?usp=sharing" target="_blank" rel="noopener">▶ ตอนที่ 4 Indentation และ White Space</a>
+        <a href="https://drive.google.com/file/d/1ITZLS1YbJxexMLHLMYK195zE9863adHX/view?usp=sharing" target="_blank" rel="noopener">▶ ตอนที่ 5 Expression</a>
+      </div>
+
+      <h3>บทที่ 3 ตัวแปรและประเภทข้อมูล</h3>
+      <div class="video-links">
+        <a href="https://drive.google.com/file/d/1INi9fpT6atAgKmMoXEUnevbahp3XjYbb/view?usp=sharing" target="_blank" rel="noopener">▶ ตอนที่ 1 Numeric Variable</a>
+        <a href="https://drive.google.com/file/d/1I79uC0v3Rs2Sd9NEVwaxAJB7rFxbCNX3/view?usp=sharing" target="_blank" rel="noopener">▶ ตอนที่ 2 String Variable</a>
+        <a href="https://drive.google.com/file/d/1HzRbt2PRGTRLkEv9W0bjphuNyZQS-jcn/view?usp=sharing" target="_blank" rel="noopener">▶ ตอนที่ 3 List Variable</a>
+      </div>
+
+      <h3>บทที่ 4 การรับค่าและแสดงผล</h3>
+      <div class="video-links">
+        <a href="https://drive.google.com/file/d/1HyvdL69m2B5moqOxmg_H7qWmO0vf2vZK/view?usp=sharing" target="_blank" rel="noopener">▶ ตอนที่ 1 การแสดงข้อความบนคอนโซล</a>
+        <a href="https://drive.google.com/file/d/1HurJck4cymTVpQnuL0QKValYKRiyVvUk/view?usp=sharing" target="_blank" rel="noopener">▶ ตอนที่ 2 การรับค่าจาก Keyboard</a>
+      </div>
+
+      <h3>บทที่ 5 ตัวดำเนินการ</h3>
+      <div class="video-links">
+        <a href="https://drive.google.com/file/d/1HnHrWTaz4fOmwVpigm9oYCd1zoLwAaHq/view?usp=sharing" target="_blank" rel="noopener">▶ ตอนที่ 1 ตัวดำเนินการทางคณิตศาสตร์</a>
+        <a href="https://drive.google.com/file/d/1HdrOOcyPLErjRZelGLGakMWrJNNFxSB_/view?usp=sharing" target="_blank" rel="noopener">▶ ตอนที่ 2 ตัวดำเนินการเปรียบเทียบ</a>
+        <a href="https://drive.google.com/file/d/1HnDPKAjZOR9chickNyFBK1JAvepN31Pb/view?usp=sharing" target="_blank" rel="noopener">▶ ตอนที่ 3 ตัวดำเนินการตรรกศาสตร์</a>
+      </div>
+
+      <h3>บทที่ 6 คำสั่งเงื่อนไข</h3>
+      <div class="video-links">
+        <a href="https://drive.google.com/file/d/1HcK7_DkDag-FFm5-76qiiTnQWgSY9AWy/view?usp=sharing" target="_blank" rel="noopener">▶ ตอนที่ 1 เงื่อนไข if</a>
+        <a href="https://drive.google.com/file/d/1H_LEVB0ZGjuqTrWy54Jbtw1xMCLPv-3c/view?usp=sharing" target="_blank" rel="noopener">▶ ตอนที่ 2 เงื่อนไข if else</a>
+        <a href="https://drive.google.com/file/d/1HUXJIEO4u_fhLkC91xMqUUIbKVgqM7_y/view?usp=sharing" target="_blank" rel="noopener">▶ ตอนที่ 3 เงื่อนไข if else-if</a>
+      </div>
+
+      <h3>บทที่ 7 คำสั่งวนซํ้า</h3>
+      <div class="video-links">
+        <a href="https://drive.google.com/file/d/1HFF41DkqjtebXsdt_m6ORnGiyv2iwaqu/view?usp=sharing" target="_blank" rel="noopener">▶ ตอนที่ 1 โครงสร้าง While loop</a>
+        <a href="https://drive.google.com/file/d/1HEOVOJZx2IEkekNsJewvNcr2euYm_vc4/view?usp=sharing" target="_blank" rel="noopener">▶ ตอนที่ 2 โครงสร้าง For loop</a>
+      </div>
+
+      <h3>บทที่ 8 ฟังก์ชัน</h3>
+      <div class="video-links">
+        <a href="https://drive.google.com/file/d/1H9KrYC3afh9-PSZxOj4jy20dlLjAkC4h/view?usp=sharing" target="_blank" rel="noopener">▶ ตอนที่ 1 การสร้าง และ เรียกใช้ฟังก์ชัน</a>
+        <a href="https://drive.google.com/file/d/1H5Gl-rUQNDZPKCAWMTtpMRU0E7Sz461E/view?usp=sharing" target="_blank" rel="noopener">▶ ตอนที่ 2 Default Arguments</a>
+        <a href="https://drive.google.com/file/d/1GvTuVFQtm9AsAN-NgVDBgN33zQxaVY1q/view?usp=sharing" target="_blank" rel="noopener">▶ ตอนที่ 3 Keyword Argument</a>
+      </div>
+
+      <h3>บทที่ 9 ส่วนต่อประสานกับผู้ใช้ด้วยกราฟฟิก</h3>
+      <div class="video-links">
+        <a href="https://drive.google.com/file/d/1GrISYL_gEZVNqZSnfHzrbXkP0OUVlC8R/view?usp=sharing" target="_blank" rel="noopener">▶ ตอนที่ 1 และ 2 การสร้าง GUI</a>
+        <a href="https://drive.google.com/file/d/1GnNc4m6YP38B14GoRkUOuirEK3228Na7/view?usp=sharing" target="_blank" rel="noopener">▶ ตอนที่ 3 Widget Label</a>
+        <a href="https://drive.google.com/file/d/1Gd5URMlC3-Ql9PNFoj_3gjdm1Vc4_iXR/view?usp=sharing" target="_blank" rel="noopener">▶ ตอนที่ 4 Widget Button</a>
+        <a href="https://drive.google.com/file/d/1Gd-y-gSSNSR_Bf8gCm3c9vyhNPNtbHww/view?usp=sharing" target="_blank" rel="noopener">▶ ตอนที่ 5 Widget Entry</a>
+        <a href="https://drive.google.com/file/d/1GcQGZxxRe48xaW-s8-pd1FFnrTF8LSlO/view?usp=sharing" target="_blank" rel="noopener">▶ ตอนที่ 6 Widget Scale</a>
+        <a href="https://drive.google.com/file/d/1GbhMOysIgmTY5UIiRl7pY94yWG0hbRAV/view?usp=sharing" target="_blank" rel="noopener">▶ ตอนที่ 7 การทำงานหลาย Widget</a>
+      </div>
+
+      <h3>บทที่ 10 การเชื่อมต่อ Microcontroller</h3>
+      <div class="video-links">
+        <a href="https://drive.google.com/file/d/1G_bj17WnnyieWQZfC2hRwxbG2RPIt1Di/view?usp=sharing" target="_blank" rel="noopener">▶ ตอนที่ 1 การติดตั้ง Pyfirmata</a>
+        <a href="https://drive.google.com/file/d/1GMKmzB_J0bnTiy0QfI7JtVdENOUnP9fF/view?usp=sharing" target="_blank" rel="noopener">▶ ตอนที่ 2 การติดตั้ง Standard Firmata</a>
+        <a href="https://drive.google.com/file/d/1GNTKBbRsyZmN5GUCBgFPi9HCSHoMV8A2/view?usp=sharing" target="_blank" rel="noopener">▶ ตอนที่ 3 การทดสอบ Firmata</a>
+      </div>
+
+      <h3>บทที่ 11 การเขียนโปรแกรมควบคุมหุ่นยนต์</h3>
+      <div class="video-links">
+        <a href="https://drive.google.com/file/d/1GLs3Qx6nIfnNFd2vqf0X8TKAY3uXp4If/view?usp=sharing" target="_blank" rel="noopener">▶ ตอนที่ 1 การควบคุม LED</a>
+        <a href="https://drive.google.com/file/d/1G8Xdoovf8tMsFX2LMf3u-yBFMZcALqXo/view?usp=sharing" target="_blank" rel="noopener">▶ ตอนที่ 2 การกำหนดเป้าหมาย Servo</a>
+        <a href="https://drive.google.com/file/d/1G6xq7wY1F6GHDd1vKNHDC6SFfpsG7jQn/view?usp=sharing" target="_blank" rel="noopener">▶ ตอนที่ 3 การใช้ Scale ควบคุม Servo</a>
+        <a href="https://drive.google.com/file/d/1G5Fd8sqeDoNI_VBeMSrtpHD85TrkqySQ/view?usp=sharing" target="_blank" rel="noopener">▶ ตอนที่ 4 การควบคุม Servo แบบละเอียด</a>
+        <a href="https://drive.google.com/file/d/1FzmCY2TDKePS1QLMfZgjjtfKkyPTZ_Oo/view?usp=sharing" target="_blank" rel="noopener">▶ ตอนที่ 5 การควบคุมท่าทางแขนกล</a>
+        <a href="https://drive.google.com/file/d/1Fvxy3sdmS9ifqzY_c6KIuQ-WLD-7Tbic/view?usp=sharing" target="_blank" rel="noopener">▶ ตอนที่ 6 การรับค่าจาก Sensor</a>
+        <a href="https://drive.google.com/file/d/1FsExjsrP05m6-KDt98mHvZ9NQoncg-11/view?usp=sharing" target="_blank" rel="noopener">▶ ตอนที่ 7 การควบคุม Servo ด้วย Sensor คันโยก</a>
+      </div>
+
+      <h2 class="subheading">ตอนพิเศษ</h2>
+      <p>วิดีโอเสริมสำหรับการประกอบชุดแขนกลและการเชื่อมต่ออุปกรณ์ Servo และ Sensor</p>
+      <div class="video-links">
+        <a href="https://drive.google.com/file/d/1WcznSO151reRCOIxDA0_XAfDe77FnF83/view?usp=sharing" target="_blank" rel="noopener">▶ การประกอบชุดแขนกล</a>
+        <a href="https://drive.google.com/file/d/1FlHdKlqM4PVfl5hbUl7LlIcaSZ97ryab/view?usp=sharing" target="_blank" rel="noopener">▶ การเชื่อมต่อ Servo</a>
+        <a href="https://drive.google.com/file/d/1Fk94HgTKHbUK5Ld_H078ai5dJoteWUgE/view?usp=sharing" target="_blank" rel="noopener">▶ การเชื่อมต่อ Sensor</a>
+      </div>
+    </div>
+  </div>
+</main>
+
+</body>
+</html>

@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Beginning ROS in Practice | Innovedex Lesson</title>
+<meta name="description" content="Innovedex Lesson: Beginning ROS in Practice — a 21-chapter hands-on course on ROS Noetic covering nodes, topics, services, publisher/subscriber programming in Python, Arduino integration, and OpenCV, plus 4 bonus Python/VS Code lessons.">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://chacharin.info/lessons/ROS.html">
+
+<link rel="icon" type="image/x-icon" href="../assets/icons/favicon.ico">
+<link rel="icon" type="image/png" sizes="32x32" href="../assets/icons/favicon-32x32.png">
+<link rel="apple-touch-icon" sizes="180x180" href="../assets/icons/apple-touch-icon.png">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=Sarabun:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+<link rel="stylesheet" href="../css/style.css">
+<link rel="stylesheet" href="lesson.css">
+</head>
+<body>
+
+<main id="main" class="lesson-page">
+  <div class="section-inner">
+    <a class="lesson-back" href="../index.html#lessons">&larr; Back to chacharin.info</a>
+
+    <h1 class="section-title">Beginning ROS in Practice</h1>
+    <p class="lead-text" lang="th">การใช้ระบบปฏิบัติการหุ่นยนต์สำหรับผู้เริ่มต้น</p>
+
+    <div class="lesson-content">
+      <a class="btn btn-primary" href="https://drive.google.com/file/d/18fSm1OgM9jZQ5Wig0Cq1Q9GHzd9e8H7H/view?usp=sharing" target="_blank" rel="noopener">📄 อ่าน PDF ประกอบบทเรียน</a>
+
+      <h2 class="subheading">ยินดีต้อนรับเข้าสู่บทเรียน</h2>
+      <p class="lesson-note">"เพื่อให้การชมวิดีโอประกอบบทเรียนมีประสิทธิภาพ ผมขอแนะนำให้ศึกษาเนื้อหาในบทนั้นๆจากหนังสือก่อนนะครับ"<br>&mdash; ชัชรินทร์ เลิศยศบดินทร์</p>
+
+      <h2 class="subheading">วีดิโอประกอบการเรียน</h2>
+      <p>ในการเรียนรู้การใช้ระบบปฏิบัติการหุ่นยนต์สำหรับผู้เริ่มต้นนี้ประกอบไปด้วยวีดิโอประกอบบทเรียนจำนวน 21 ตอน และ วีดิโอตอนพิเศษเกี่ยวกับการใช้ Visual Studio Code และ พื้นฐานการใช้ Python อีก 4 ตอน รายละเอียดดังต่อไปนี้</p>
+
+      <div class="appendix-grid">
+        <div class="appendix-item">
+          <h3>บทที่ 1 การติดตั้ง VirtualBox และ Ubuntu</h3>
+          <a href="https://ndsith-my.sharepoint.com/:v:/g/personal/chacharin_l_ndsi_ac_th/EQ9GeWanKQVErN-xjpKVW_4Bl6vBy_i3LvD9hXb8vQI2tg" target="_blank" rel="noopener">▶ VDO ตอนที่ 1</a>
+        </div>
+        <div class="appendix-item">
+          <h3>บทที่ 2 การติดตั้ง ROS Noetic Ninjemys</h3>
+          <a href="https://ndsith-my.sharepoint.com/:v:/g/personal/chacharin_l_ndsi_ac_th/EfIYjamxHQNEtqM3Ha42ccsBezn543ZJdyvQ_Al0FHVWyw" target="_blank" rel="noopener">▶ VDO ตอนที่ 2</a>
+        </div>
+        <div class="appendix-item">
+          <h3>บทที่ 3 การสร้าง Workspace</h3>
+          <a href="https://ndsith-my.sharepoint.com/:v:/g/personal/chacharin_l_ndsi_ac_th/ERnSsRG8p41CnWE7rJIgA5kBsjFdEKZfz6N_ESxzAto5Vg" target="_blank" rel="noopener">▶ VDO ตอนที่ 3</a>
+        </div>
+        <div class="appendix-item">
+          <h3>บทที่ 4 การสร้างแพ็กเกจสำหรับการใช้ Python ใน ROS</h3>
+          <a href="https://ndsith-my.sharepoint.com/:v:/g/personal/chacharin_l_ndsi_ac_th/EQVMasw5Q_lLmHUoy-psknYB0TAC_1e65w_xRZgAwclZ6w" target="_blank" rel="noopener">▶ VDO ตอนที่ 4</a>
+        </div>
+        <div class="appendix-item">
+          <h3>บทที่ 5 การดาวน์โหลดไฟล์จาก GitHub</h3>
+          <a href="https://ndsith-my.sharepoint.com/:v:/g/personal/chacharin_l_ndsi_ac_th/EYgDX50sH2lDusAgr2VU_GQBzdpSjl0kIfhXbnmT4J7Dzw" target="_blank" rel="noopener">▶ VDO ตอนที่ 5</a>
+        </div>
+        <div class="appendix-item">
+          <h3>บทที่ 6 การทดลองใช้ ROS</h3>
+          <a href="https://ndsith-my.sharepoint.com/:v:/g/personal/chacharin_l_ndsi_ac_th/EYxnyS-pQ0RItttEMNbu7jQBZPHFX--HhDnKvw6V-73vkQ" target="_blank" rel="noopener">▶ VDO ตอนที่ 6</a>
+        </div>
+        <div class="appendix-item">
+          <h3>บทที่ 7 Node และ Topic</h3>
+          <a href="https://ndsith-my.sharepoint.com/:v:/g/personal/chacharin_l_ndsi_ac_th/EULGXje3r-lCv0QWLEQn-woB7ZXE7kRrbGezzcOwDVnpKg" target="_blank" rel="noopener">▶ VDO ตอนที่ 7</a>
+        </div>
+        <div class="appendix-item">
+          <h3>บทที่ 8 Services และ Parameters</h3>
+          <a href="https://ndsith-my.sharepoint.com/:v:/g/personal/chacharin_l_ndsi_ac_th/ETWNhaP_cDFKlYO13kJ2gksBbdN3Drm20g4g9GUts8Puuw" target="_blank" rel="noopener">▶ VDO ตอนที่ 8</a>
+        </div>
+        <div class="appendix-item">
+          <h3>บทที่ 9 การสร้าง Publisher Node ด้วย Python</h3>
+          <a href="https://ndsith-my.sharepoint.com/:v:/g/personal/chacharin_l_ndsi_ac_th/EbKkTej0cQFLlD6Ayu5xvtsBy5ySxvdM6137e0An43m2AA" target="_blank" rel="noopener">▶ VDO ตอนที่ 9</a>
+        </div>
+        <div class="appendix-item">
+          <h3>บทที่ 10 การสร้าง Subscriber Node ด้วย Python</h3>
+          <a href="https://ndsith-my.sharepoint.com/:v:/g/personal/chacharin_l_ndsi_ac_th/ERonCVRIVgpIl73Fu3BLAmwB6Nx2jqTyAfsqs3nmpUG2Pg" target="_blank" rel="noopener">▶ VDO ตอนที่ 10</a>
+        </div>
+        <div class="appendix-item">
+          <h3>บทที่ 11 การสร้าง Node ควบคุมหุ่นยนต์อัตโนมัติ</h3>
+          <a href="https://ndsith-my.sharepoint.com/:v:/g/personal/chacharin_l_ndsi_ac_th/EXxL3-3sT7dJiP-jS168OH8B_gODQJFZRZd97ZqSMJp26g" target="_blank" rel="noopener">▶ VDO ตอนที่ 11</a>
+        </div>
+        <div class="appendix-item">
+          <h3>บทที่ 12 การสร้าง GUI ควบคุมหุ่นยนต์</h3>
+          <a href="https://ndsith-my.sharepoint.com/:v:/g/personal/chacharin_l_ndsi_ac_th/EU308DWKmu9LrJYAp800mjMB1JYjhDo29CP7fb2PKyXTWw" target="_blank" rel="noopener">▶ VDO ตอนที่ 12</a>
+        </div>
+        <div class="appendix-item">
+          <h3>บทที่ 13 การเชื่อมต่อกล้อง Webcam กับ VirtualBox</h3>
+          <a href="https://ndsith-my.sharepoint.com/:v:/g/personal/chacharin_l_ndsi_ac_th/ERpXsfO_iERBtUXMXzLYTL4BwzZjvHBNBt-fQcvuAYYOgw" target="_blank" rel="noopener">▶ VDO ตอนที่ 13</a>
+        </div>
+        <div class="appendix-item">
+          <h3>บทที่ 14 การบันทึกภาพนิ่งจาก Webcam</h3>
+          <a href="https://ndsith-my.sharepoint.com/:v:/g/personal/chacharin_l_ndsi_ac_th/EeX2FphvWqdCqcI5seXpms4BLDl7IHKOzv-F3nDuhQLwGg" target="_blank" rel="noopener">▶ VDO ตอนที่ 14</a>
+        </div>
+        <div class="appendix-item">
+          <h3>บทที่ 15 การใช้บอร์ด Arduino กับ ROS</h3>
+          <a href="https://ndsith-my.sharepoint.com/:v:/g/personal/chacharin_l_ndsi_ac_th/Ef1MI5zqv9JLhKZsvxzxUsUBs1ZpFpQZMdgRLS_W7vtPcg" target="_blank" rel="noopener">▶ VDO ตอนที่ 15</a>
+        </div>
+        <div class="appendix-item">
+          <h3>บทที่ 16 การควบคุม Digital Pins บน Arduino ด้วย ROS</h3>
+          <a href="https://ndsith-my.sharepoint.com/:v:/g/personal/chacharin_l_ndsi_ac_th/EWPQHT_FkMVLmtyju9NRfNEBtoftQYD_GClbU0p1KHUAEg" target="_blank" rel="noopener">▶ VDO ตอนที่ 16</a>
+        </div>
+        <div class="appendix-item">
+          <h3>บทที่ 17 การควบคุมมอเตอร์ Micro Servo ด้วย ROS ผ่านบอร์ด Arduino</h3>
+          <a href="https://ndsith-my.sharepoint.com/:v:/g/personal/chacharin_l_ndsi_ac_th/EXVELG2JLcRKpzqdsMxk72YBAx5JvxvgfIT6WBb87ws4vg" target="_blank" rel="noopener">▶ VDO ตอนที่ 17</a>
+        </div>
+        <div class="appendix-item">
+          <h3>บทที่ 18 การอ่านค่าเซนเซอร์ Digital บน Arduino ด้วย ROS</h3>
+          <a href="https://ndsith-my.sharepoint.com/:v:/g/personal/chacharin_l_ndsi_ac_th/EagECIuMBHBJogQP03gWCSsBibjDgwEYKh0rs5bsL-7ZTA" target="_blank" rel="noopener">▶ VDO ตอนที่ 18</a>
+        </div>
+        <div class="appendix-item">
+          <h3>บทที่ 19 การใช้ opencv_apps</h3>
+          <a href="https://ndsith-my.sharepoint.com/:v:/g/personal/chacharin_l_ndsi_ac_th/ERwTY0I5dUdLsI-ARSQMZkQBsNthUwx-RZV_qaUQlyHxIA" target="_blank" rel="noopener">▶ VDO ตอนที่ 19</a>
+        </div>
+        <div class="appendix-item">
+          <h3>บทที่ 20 โปรเจกต์กล้อง Webcam ติดตามใบหน้าบุคคล</h3>
+          <a href="https://ndsith-my.sharepoint.com/:v:/g/personal/chacharin_l_ndsi_ac_th/EXI9WKkAZHpPp-gaj6yaHk4Bz8StrxyCvSRcq2nECOyXjQ" target="_blank" rel="noopener">▶ VDO ตอนที่ 20</a>
+        </div>
+        <div class="appendix-item">
+          <h3>บทที่ 21 การสร้างไฟล์ Launch</h3>
+          <a href="https://ndsith-my.sharepoint.com/:v:/g/personal/chacharin_l_ndsi_ac_th/EYoIuJRP8_ROrH4ftjv65eMBrDCU87j1aK127WS9T_IprQ" target="_blank" rel="noopener">▶ VDO ตอนที่ 21</a>
+        </div>
+      </div>
+
+      <h2 class="subheading">วีดิโอตอนพิเศษ</h2>
+      <p>วีดิโอเสริมพื้นฐานสำหรับผู้ที่ยังไม่คุ้นเคยกับเครื่องมือและภาษา Python ที่ใช้ตลอดบทเรียน</p>
+
+      <div class="appendix-grid">
+        <div class="appendix-item">
+          <h3>การติดตั้ง VS Code</h3>
+          <a href="https://ndsith-my.sharepoint.com/:v:/g/personal/chacharin_l_ndsi_ac_th/ESNE5CNiFLxOpCAaWGNGzWkBgsmbzaravfV64_R5gzOZ8Q" target="_blank" rel="noopener">▶ ตอนพิเศษ 1</a>
+        </div>
+        <div class="appendix-item">
+          <h3>การใช้ตัวแปร Python</h3>
+          <a href="https://ndsith-my.sharepoint.com/:v:/g/personal/chacharin_l_ndsi_ac_th/EXvG-afaFGpPkOHlLxddfPEBh4WMvNdTjAPMcRa8p2i0dw" target="_blank" rel="noopener">▶ ตอนพิเศษ 2</a>
+        </div>
+        <div class="appendix-item">
+          <h3>การนำเข้าโมดูล-การเสร้างเงื่อนไข Python</h3>
+          <a href="https://ndsith-my.sharepoint.com/:v:/g/personal/chacharin_l_ndsi_ac_th/EZS3jIgy-cNIivX4lH3CWmIBgz5bA5jfM3Kz-5qw8UAPfA" target="_blank" rel="noopener">▶ ตอนพิเศษ 3</a>
+        </div>
+        <div class="appendix-item">
+          <h3>การสร้างฟังก์ชัน Python</h3>
+          <a href="https://ndsith-my.sharepoint.com/:v:/g/personal/chacharin_l_ndsi_ac_th/EdsiSF17alhKkw-2Rv5VvJYBXbeEp-p-UF2uhHiomFlp5Q" target="_blank" rel="noopener">▶ ตอนพิเศษ 4</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</main>
+
+</body>
+</html>

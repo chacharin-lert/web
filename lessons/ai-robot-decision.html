@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>AI for Robot Decision Making | Innovedex Lesson</title>
+<meta name="description" content="Innovedex Lesson: AI for Robot Decision Making — a workshop on computer-vision object detection with YOLOv8, inter-process communication with PyZMQ, and Arduino control with PyFirmata2.">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://chacharin.info/lessons/ai-robot-decision.html">
+
+<link rel="icon" type="image/x-icon" href="../assets/icons/favicon.ico">
+<link rel="icon" type="image/png" sizes="32x32" href="../assets/icons/favicon-32x32.png">
+<link rel="apple-touch-icon" sizes="180x180" href="../assets/icons/apple-touch-icon.png">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=Sarabun:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+<link rel="stylesheet" href="../css/style.css">
+<link rel="stylesheet" href="lesson.css">
+</head>
+<body>
+
+<main id="main" class="lesson-page">
+  <div class="section-inner">
+    <a class="lesson-back" href="../index.html#lessons">&larr; Back to chacharin.info</a>
+
+    <h1 class="section-title">AI for Robot Decision Making</h1>
+
+    <div class="lesson-content">
+      <h2 class="subheading">บทนำ</h2>
+      <p>ในยุคที่ ปัญญาประดิษฐ์ (Artificial Intelligence: AI) กำลังเปลี่ยนแปลงทุกอุตสาหกรรม การทำให้หุ่นยนต์ "มองเห็น" และ "ตัดสินใจตอบสนองทางกายภาพ" กลายเป็นทักษะพื้นฐานที่นักพัฒนายุคใหม่ต้องมี ไม่ว่าจะเป็นในงานด้านอุตสาหกรรม การศึกษา การแพทย์ หรือแม้กระทั่งงานสร้างสรรค์</p>
+      <p>Workshop นี้ออกแบบมาเพื่อให้ผู้เรียนได้เข้าใจ “ที่มาที่ไป” ของระบบที่ผสานระหว่าง การประมวลผลภาพ (AI-Computer Vision), การสื่อสารระหว่างหน่วยประมวลผล (Inter-Process Communication), และการควบคุมอุปกรณ์ฮาร์ดแวร์ (Hardware Control) อย่างเป็นระบบ</p>
+      <div class="video-embed">
+        <iframe width="560" height="315" src="https://www.youtube.com/embed/Hcs8fgAaNmk" title="Workshop introduction" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+      </div>
+      <p class="lesson-note">⚠️ ก่อนเริ่มเนื้อหา โปรดศึกษา ภาคผนวก ที่ Section ล่างสุด ก่อนนะครับ !!!</p>
+      <h2 class="subheading">บทที่ 1 การติดตั้ง venv และไลบรารีที่เกี่ยวข้อง</h2>
+      <h3>ทำไมเราต้องติดตั้งไลบรารี (Library) เพิ่ม?</h3>
+      <p>ในการเขียนโปรแกรม Python สำหรับงานหุ่นยนต์ เราไม่สามารถใช้แค่ Python เปล่า ๆ ได้ เพราะฟังก์ชันหลายอย่างที่เกี่ยวกับ AI, กล้อง, การควบคุมอุปกรณ์ หรือการสื่อสารแบบเรียลไทม์ ไม่ได้มีอยู่ใน Python มาตรฐาน เราจึงต้อง “ติดตั้งไลบรารีเสริม” (External Libraries) เพิ่มเข้ามา</p>
+      <p>ไลบรารี (Library) = ชุดคำสั่งเสริมที่คนอื่นเขียนไว้แล้ว เราสามารถนำมาใช้ได้ทันที เช่น ไลบรารีสำหรับอ่านกล้อง, วิเคราะห์ภาพ, ควบคุม Arduino ฯลฯ</p>
+      <h3>ทำไมต้องใช้ venv?</h3>
+      <p>ในการเขียนโปรแกรมหลายๆ Project พร้อมกัน บางครั้งไลบรารีที่ใช้ มีเวอร์ชัน (version) ต่างกัน หากติดตั้งทุกอย่างรวมกันไว้บนเครื่อง จะเกิดปัญหาไลบรารีชนกันได้ ดังนั้นเราจึงใช้เครื่องมือชื่อว่า venv หรือ Virtual Environment แปลว่า “สภาพแวดล้อมจำลอง” ที่ติดตั้งไลบรารีแยกกันอย่างอิสระ</p>
+      <div class="video-embed">
+        <iframe width="560" height="315" src="https://www.youtube.com/embed/qrt9gG-j1Qg" title="Chapter 1 demo — venv and library setup" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+      </div>
+      <h2 class="subheading">บทที่ 2 การสร้าง Dataset สำหรับตรวจจับวัตถุด้วย Roboflow</h2>
+      <h3>Object Detection คืออะไร?</h3>
+      <p>การตรวจจับวัตถุ (Object Detection) คือ กระบวนการที่คอมพิวเตอร์สามารถมองภาพแล้วรู้ว่า มีวัตถุอะไรอยู่ตรงไหนบ้าง ต่างจากการจำแนกรูปภาพ (Image Classification) ที่แค่บอกว่า "ภาพนี้คืออะไร?" Object Detection จะตอบว่า "ภาพนี้มีอะไรบ้าง? และอยู่ตำแหน่งไหน?"</p>
+      <p>ตัวอย่างคำตอบของ Object Detection:</p>
+      <ul>
+        <li>เจอ โทรศัพท์มือถือ ที่ตำแหน่ง (x1, y1) → (x2, y2)</li>
+        <li>เจอ ถุงมือ ข้างซ้ายของภาพ</li>
+        <li>เจอ บอร์ดอิเล็กทรอนิกส์ (board_shield) ใกล้กึ่งกลางภาพ</li>
+      </ul>
+      <h3>การเตรียมภาพให้พร้อมสำหรับสอน AI</h3>
+      <p>ก่อนที่ระบบ AI จะรู้วัตถุใด ๆ ได้ เราต้องสอนให้มันรู้จักก่อน โดยการใช้ภาพถ่ายที่มีวัตถุที่เราสนใจ แล้ว “วาดกรอบ” รอบวัตถุนั้นพร้อมใส่ชื่อ (เรียกว่า การทำป้ายกำกับ หรือ labeling) เพื่อบอกให้ AI รู้ว่ากรอบนี้คือวัตถุอะไร การเตรียมภาพที่ดี ควรเลือกภาพที่มีความหลากหลาย เช่น วัตถุที่อยู่ในมุมกล้องต่างกัน มีแสงมาก–น้อยแตกต่างกัน วางอยู่ในตำแหน่งไม่ซ้ำเดิม หรืออยู่กับพื้นหลังหลายแบบ สิ่งเหล่านี้ช่วยให้ AI เข้าใจวัตถุได้ลึกซึ้งขึ้น ไม่ยึดติดกับภาพซ้ำ ๆ</p>
+      <h3>การใช้ Roboflow เพื่อจัดการ Dataset</h3>
+      <p>Roboflow คือแพลตฟอร์มออนไลน์ที่ช่วยให้เราสามารถ อัปโหลดภาพ, วาดกรอบกำกับวัตถุ (Labeling), แบ่งชุดข้อมูล, ตลอดจนดาวน์โหลดเป็นไฟล์ที่พร้อมใช้งานกับ YOLOv8</p>
+      <p>หลังจากเราเตรียมภาพไว้แล้ว ขั้นตอนต่อไปคือการจัดระเบียบข้อมูลเหล่านั้นให้เป็น "ชุดข้อมูลสำหรับฝึก AI" (Dataset) โดย Roboflow คือเครื่องมือออนไลน์ยอดนิยมที่ช่วยให้เราสามารถทำทุกขั้นตอนได้ง่าย รวดเร็ว และฟรี (ภายใต้โควตาการใช้งานพื้นฐาน)</p>
+      <p>การวาดกรอบใน Roboflow ใช้งานง่ายมาก เพียงคลิกภาพที่ต้องการ แล้วใช้เมาส์ลากกรอบรอบวัตถุ จากนั้นใส่ชื่อ label ลงไป ระบบจะบันทึกไว้ทันที ทำซ้ำจนกว่าทุกภาพจะมีป้ายกำกับครบเมื่อ labeling เสร็จแล้ว Roboflow จะเสนอให้เราทำการ “Generate Dataset” ซึ่งในขั้นตอนนี้ ระบบจะแบ่งข้อมูลออกเป็น 3 ส่วน คือ</p>
+      <ul>
+        <li>Train set (ชุดฝึก): ใช้สำหรับให้ AI เรียนรู้</li>
+        <li>Validation set (ชุดตรวจสอบ): ใช้ตรวจสอบความแม่นยำระหว่างการฝึก</li>
+        <li>Test set (ชุดทดสอบ): ใช้ประเมินผลสุดท้าย</li>
+      </ul>
+      <p>Roboflow จะตั้งค่าสัดส่วนโดยอัตโนมัติ (เช่น 70/20/10) แต่เราสามารถปรับได้เองตามต้องการ จากนั้นสามารถดาวน์โหลด dataset โดยเลือกรูปแบบที่เข้ากับโปรแกรม YOLOv8 ซึ่งก็คือ “YOLOv8 Format” ภายใน Dataset ที่ได้ จะมีโฟลเดอร์ train/valid/test พร้อมทั้งไฟล์ data.yaml ที่เป็นเสมือนสมุดบันทึกของชุดข้อมูลนั้น ซึ่งใช้เชื่อมกับโมเดล AI ในขั้นตอนการ ฝึก (Training)</p>
+      <div class="video-embed">
+        <iframe width="560" height="315" src="https://www.youtube.com/embed/XAi1gSyzJbY" title="Chapter 2 demo — building a dataset with Roboflow" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+      </div>
+      <h2 class="subheading">บทที่ 3 การฝึกโมเดล YOLOv8 บน Google Colab และการนำมาใช้บนเครื่อง</h2>
+      <h3>YOLOv8 คืออะไร?</h3>
+      <p>YOLO ย่อมาจาก You Only Look Once เป็นเทคโนโลยี การตรวจจับวัตถุ (Object Detection) ที่มีชื่อเสียงมาก เพราะทำงานได้รวดเร็วและแม่นยำ โดยสามารถ “มองภาพเพียงครั้งเดียว” แล้วรู้ว่าในภาพนั้นมีวัตถุอะไรบ้าง อยู่ตรงไหน ทั้งนี้ YOLOv8 คือรุ่นล่าสุด ที่พัฒนาโดยบริษัท Ultralytics</p>
+      <p>รู้จัก Ultralytics และ OpenCV</p>
+      <ul>
+        <li>Ultralytics: คือไลบรารี Python ที่เป็นตัวควบคุม YOLOv8 โดยตรง เราสามารถฝึก (train), ตรวจสอบ (validate), ทดสอบ (test) และใช้งาน (inference) ได้ด้วยคำสั่งสั้น ๆ เช่น model.train()</li>
+        <li>OpenCV (Open Source Computer Vision Library): เป็นไลบรารีสำหรับจัดการภาพ เช่น เปิดภาพจากกล้อง, วาดกรอบ, แปลงสี ฯลฯ ซึ่งเราใช้ร่วมกับ YOLO เพื่อแสดงผลการตรวจจับวัตถุแบบ real-time</li>
+      </ul>
+      <p>ในโลกของปัญญาประดิษฐ์ที่ใช้ในการตรวจจับวัตถุ ไม่ใช่โมเดลเดียวจะเหมาะกับทุกงาน เพราะแต่ละงานมีข้อจำกัดต่างกัน เช่น บางงานต้องการความเร็วมากที่สุด ขณะที่บางงานต้องการความแม่นยำสูงที่สุด ดังนั้นผู้พัฒนา Ultralytics จึงออกแบบโมเดล YOLOv8 ให้มีหลาย “ขนาด” ให้เลือกใช้ตามความเหมาะสม โดยใช้ชื่อย่อเป็นตัวอักษรต่าง ๆ เช่น n, s, m, l, และ x</p>
+      <p>เริ่มจาก YOLOv8n (n ย่อมาจาก nano) เป็นโมเดลที่เล็กที่สุด เร็วที่สุด และเบาที่สุด ใช้หน่วยประมวลผลน้อยมาก เหมาะสำหรับการใช้งานบนอุปกรณ์พกพา ที่มีข้อจำกัดด้านความเร็วและหน่วยความจำ ถึงแม้ความแม่นยำจะไม่สูงมาก แต่เพียงพอสำหรับการทดลอง</p>
+      <p>ต่อมาเป็น YOLOv8s (small) ซึ่งใหญ่กว่า nano เล็กน้อย และยังคงความเร็วไว้ได้ดี เหมาะสำหรับผู้เริ่มต้นที่ใช้งานบนคอมพิวเตอร์ทั่วไป สามารถตรวจจับวัตถุได้เร็วในขณะที่ยังคงมีความแม่นยำดีระดับหนึ่ง เหมาะกับการใช้งานทั่วไปในเชิงการเรียนรู้และพัฒนา</p>
+      <p>สำหรับโมเดล YOLOv8m (medium) จะเป็นขนาดกลางที่เน้นสมดุลระหว่างความแม่นยำและเวลาในการประมวลผล เหมาะกับงานที่ต้องการผลลัพธ์ที่น่าเชื่อถือมากขึ้น เช่น การใช้งานในภาคอุตสาหกรรม หรือการวิจัยที่ต้องการตัวอย่างข้อมูลหลากหลายและจำนวนมาก</p>
+      <p>เมื่อความแม่นยำเป็นเรื่องสำคัญ โมเดล YOLOv8l (large) จึงเข้ามามีบทบาท โดยเป็นรุ่นที่มีความสามารถในการเรียนรู้สูงขึ้น มีจำนวนพารามิเตอร์มากขึ้น จึงให้ผลลัพธ์ที่แม่นยำกว่ารุ่นก่อนหน้า แต่ก็แลกมาด้วยการใช้ทรัพยากรมากขึ้น จึงเหมาะกับผู้ที่มี GPU หรือใช้งานบนระบบที่ประมวลผลได้เร็ว</p>
+      <p>สุดท้ายคือ YOLOv8x (extra large) ซึ่งเป็นโมเดลขนาดใหญ่ที่สุด มีความแม่นยำสูงที่สุดในตระกูล YOLOv8 ถูกออกแบบมาสำหรับงานขั้นสูง เช่น การวิเคราะห์ภาพทางการแพทย์ งานด้านยานยนต์ไร้คนขับ หรือระบบรักษาความปลอดภัยอัจฉริยะ โมเดลนี้เหมาะสำหรับการทำงานในระบบ Cloud หรือ Server ที่มีประสิทธิภาพสูง เพราะใช้พลังประมวลผลมากกว่าทุกรุ่น</p>
+      <div class="video-embed">
+        <iframe width="560" height="315" src="https://www.youtube.com/embed/aib56iwnsBw" title="Chapter 3 demo — training YOLOv8 on Google Colab" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+      </div>
+      <h2 class="subheading">บทที่ 4 การสื่อสารระหว่างโปรแกรมด้วย PyZMQ</h2>
+      <h3>ทำไมต้องมี “การสื่อสารระหว่างโปรแกรม”?</h3>
+      <p>ในระบบ AI–หุ่นยนต์ที่ซับซ้อน เรามักแยกหน้าที่ของแต่ละส่วนออกเป็นโปรแกรมคนละตัว เช่น</p>
+      <ul>
+        <li>โปรแกรมที่ 1: ใช้กล้องเพื่อวิเคราะห์ภาพ และตรวจจับวัตถุ</li>
+        <li>โปรแกรมที่ 2: รับข้อมูลจากโปรแกรมที่ 1 แล้วควบคุมเซอร์โวมอเตอร์ให้หมุนไปยังวัตถุนั้น</li>
+      </ul>
+      <p>ถ้าเราจะให้สองโปรแกรมนี้ “คุยกันได้” จำเป็นต้องมีวิธีการ “ส่งข้อความ” จากโปรแกรมหนึ่งไปยังอีกโปรแกรมหนึ่ง โดยที่ทั้งสองอาจทำงานพร้อมกันอยู่คนละไฟล์ หรือแม้กระทั่งคนละเครื่อง</p>
+      <p>นี่คือสิ่งที่เรียกว่า การสื่อสารระหว่างโปรแกรม (Inter-Process Communication: IPC)</p>
+      <h3>พื้นฐาน TCP/IP และการส่งข้อมูล</h3>
+      <p>การที่โปรแกรมหนึ่งต้องการส่งข้อมูลไปหาอีกโปรแกรมหนึ่ง ไม่ว่าจะอยู่ในคอมพิวเตอร์เครื่องเดียวกันหรืออยู่คนละเครื่อง จำเป็นต้องอาศัย “ช่องทางการสื่อสาร” ซึ่งในโลกของเครือข่ายคอมพิวเตอร์ ช่องทางนี้เรียกว่า โปรโตคอล TCP/IP (Transmission Control Protocol / Internet Protocol)</p>
+      <p>TCP/IP เปรียบได้กับ ถนนและไปรษณีย์ ที่โปรแกรมต่าง ๆ ใช้ส่ง "จดหมายข้อมูล" ถึงกัน:</p>
+      <ul>
+        <li>IP Address คือ ที่อยู่ปลายทาง (เหมือนบ้านเลขที่ของคอมพิวเตอร์)</li>
+        <li>Port คือ ช่องรับจดหมายเฉพาะงาน (เช่น Port 80 สำหรับเว็บ, Port 5555 สำหรับงานของเรา)</li>
+        <li>TCP คือ วิธีส่งจดหมายที่เชื่อถือได้ เช่น บอกว่ามีทั้งหมดกี่แผ่น ส่งครบไหม ข้อมูลเรียงลำดับหรือเปล่า</li>
+      </ul>
+      <p>ในระบบจริง การเขียนโค้ดเพื่อให้ 2 โปรแกรม “เชื่อม TCP กันโดยตรง” ต้องมีขั้นตอนยุ่งยาก เช่น:</p>
+      <ul>
+        <li>เปิด socket</li>
+        <li>รอการเชื่อมต่อ (bind + listen)</li>
+        <li>รับข้อมูลแบบไบต์ (byte stream)</li>
+        <li>แปลงไบต์เป็นข้อความ</li>
+        <li>ตรวจสอบว่าเชื่อมต่อหลุดหรือไม่</li>
+      </ul>
+      <p>นี่คือเหตุผลที่ ZeroMQ (ZMQ) ถูกพัฒนาขึ้นมาเพื่อ "ซ่อนความซับซ้อนของ TCP" เหล่านี้ไว้เบื้องหลัง แล้วให้เราเขียนแค่โค้ดที่ง่ายเหมือน “ส่งข้อความในห้องแชท”</p>
+      <h3>ZeroMQ (ZMQ) คืออะไร?</h3>
+      <p>ZeroMQ หรือเรียกสั้น ๆ ว่า ZMQ เป็นเครื่องมือ (Messaging Library) ที่ถูกออกแบบมาเพื่อให้การสื่อสารระหว่างโปรแกรมนั้น "ง่ายขึ้นมาก" โดยซ่อนรายละเอียดของ TCP ไว้เบื้องหลัง และเปิดให้เราใช้รูปแบบที่เรียบง่าย เช่น:</p>
+      <ul>
+        <li>PUB/SUB (Publisher / Subscriber): รูปแบบที่ผู้ส่งหนึ่งคน (Publisher) ส่งข้อความไปให้ผู้รับหลายคน (Subscribers)</li>
+        <li>REQ/REP (Request / Reply): การถาม–ตอบระหว่างสองโปรแกรม</li>
+      </ul>
+      <h3>PyZMQ คืออะไร?</h3>
+      <p>ZMQ เขียนด้วยภาษา C++ แต่ในระบบของเรา เราใช้ภาษา Python ดังนั้นจึงต้องมีตัวกลางที่เชื่อมระหว่าง Python กับ ZMQ นั่นก็คือไลบรารีชื่อว่า PyZMQ ที่รองรับ รูปแบบ Publisher / Subscriber (PUB/SUB) ลองนึกภาพง่าย ๆ ว่าโปรแกรมหนึ่งทำหน้าที่เป็น ผู้กระจายเสียง (Publisher) ส่วนอีกโปรแกรมหนึ่งเป็น ผู้ฟัง (Subscriber)</p>
+      <ul>
+        <li>Publisher จะส่งข้อมูลออกมาเรื่อย ๆ</li>
+        <li>Subscriber จะรอฟังเฉพาะ "หัวข้อ (Topic)" ที่ต้องการ</li>
+      </ul>
+      <p>สิ่งสำคัญคือ pyZMQ จะไม่บังคับว่า Subscriber ต้องเริ่มก่อนหรือหลัง Publisher ทั้งคู่สามารถเชื่อมต่อกันเมื่อพร้อม และเริ่มรับ–ส่งได้ทันที</p>
+      <div class="video-embed">
+        <iframe width="560" height="315" src="https://www.youtube.com/embed/KRDkfYL2pDA" title="Chapter 4 demo — PyZMQ inter-process communication" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+      </div>
+      <h2 class="subheading">บทที่ 5 การคุวบคุม Arduino ด้วย PyFirmata2</h2>
+      <h3>ทำไมต้องใช้ Arduino?</h3>
+      <p>Arduino เป็นบอร์ดอิเล็กทรอนิกส์ขนาดเล็กที่สามารถเชื่อมต่อกับอุปกรณ์ต่าง ๆ เช่น เซนเซอร์, มอเตอร์, หลอดไฟ ฯลฯ ได้อย่างง่ายดาย มันถูกออกแบบให้ใช้งานง่าย โดยเฉพาะสำหรับนักเรียน นักศึกษา และผู้เริ่มต้น เราสามารถสั่ง Arduino ให้ “หมุนมอเตอร์” หรือ “เปิดไฟ” ได้ ผ่านโค้ดภาษา C ที่เขียนใน Arduino IDE แต่ในระบบของเรานั้น เราใช้ภาษา Python เป็นหลัก และต้องการให้ Python ควบคุม Arduino โดยตรง จึงต้องมีตัวช่วย อย่าง Firmata ที่เป็นกลไกการสื่อสารอย่างหนึ่งในรูปแบบ Serial</p>
+      <h3>การสื่อสารผ่านพอร์ต Serial (Serial Communication)</h3>
+      <p>เมื่อเราต่อสาย USB จากคอมพิวเตอร์ไปยังบอร์ด Arduino สิ่งที่เกิดขึ้นจริง ๆ ก็คือการสร้าง "ช่องทาง" ในการส่งข้อมูลจากเครื่องหนึ่งไปยังอีกเครื่องหนึ่งผ่านสายไฟ ช่องทางนี้เรียกว่า Serial Communication หรือ "การสื่อสารแบบอนุกรม" คำว่า อนุกรม (serial) แปลว่า "ทีละตัว" หรือ "เรียงกันเป็นลำดับ" คือการส่งข้อมูลทีละบิต (bit) เช่น "10101101 → Arduino"</p>
+      <p>ในระบบคอมพิวเตอร์ทั่วไป การส่งข้อมูลนั้นสามารถเป็นแบบ ขนาน (parallel) คือส่งหลายบิตพร้อมกันหลายเส้นทาง แต่ Arduino และอุปกรณ์ฝังตัวส่วนใหญ่ใช้แบบ “อนุกรม” เพราะ ใช้สายสื่อสารน้อย (แค่ 2 เส้น: TX ส่ง, RX รับ) ทั้งนี้ในเชิงเทคนิค ข้อมูลจะถูกแปลงเป็นไฟฟ้า: 0 → ไฟต่ำ, 1 → ไฟสูง โดย Arduino จะฟังสัญญาณไฟนี้ทีละบิตผ่านขา RXส่วนคอมพิวเตอร์ก็จะส่งข้อมูลผ่านขา TX ผ่านสาย USB</p>
+      <h3>Arduino ฟังภาษาอะไร? ทำไมต้องใช้ Firmata?</h3>
+      <ul>
+        <li>คำถามสำคัญคือ: เมื่อคอมพิวเตอร์ส่งข้อมูล 1s และ 0s ไปยัง Arduino แล้ว Arduino เข้าใจได้อย่างไร?</li>
+        <li>คำตอบคือ: โดยปกติ Arduino ไม่เข้าใจสิ่งที่ส่งมาจาก Python</li>
+      </ul>
+      <p>เพราะ:</p>
+      <ul>
+        <li>Arduino ถูกออกแบบให้รันโค้ด C++ ที่ถูกอัปโหลดเข้าไปไว้ล่วงหน้า</li>
+        <li>เมื่อเปิดเครื่อง มันจะเริ่มรันโค้ดนั้นทันที — มันไม่ได้รอฟังคำสั่งใหม่ ๆ จาก USB</li>
+      </ul>
+      <p>แต่ในบางกรณี เราต้องการให้ คอมพิวเตอร์เป็นผู้ตัดสินใจหลัก เช่น การวิเคราะห์ภาพ ตรวจจับวัตถุ คำนวณตำแหน่ง แล้วสั่งให้ Arduino “กระทำบางอย่าง” ตามที่ระบบ AI คิดมาให้ เช่น หมุนเซอร์โวไปยังตำแหน่งที่เหมาะสม นั่นหมายความว่าเราต้องการให้ Arduino เป็นเหมือน "หุ่นเชิด" หรือ "ผู้ปฏิบัติงาน" ที่สามารถฟังคำสั่งจากภายนอกได้แบบเรียลไทม์ โดยไม่ต้องอัปโหลดโค้ดใหม่ทุกครั้งที่เปลี่ยนคำสั่ง</p>
+      <h3>Firmata คืออะไร และมันทำงานอย่างไร?</h3>
+      <p>Firmata คือโปรแกรมที่ฝังอยู่ใน Arduino ทำหน้าที่คล้าย "ล่าม" ที่แปลภาษาจากคอมพิวเตอร์ให้ Arduino เข้าใจ หรืออีกมุมหนึ่ง มันคือ มาตรฐานการสื่อสารระหว่างซอฟต์แวร์กับฮาร์ดแวร์ Arduino ผ่าน Serial ซึ่ง Firmaware ที่เป็นที่นิยมของ มาตรฐาน Firmata  คือ StandardFirmata  ที่เบื้องหลังการทำงานเรียบง่ายแต่มหัศจรรย์</p>
+      <p>เมื่อเราอัปโหลดโปรแกรมนี้ลงไปในบอร์ด Arduino แล้ว ตัวบอร์ดจะหยุดการทำงานแบบรันลูปอิสระ แล้ว "รอฟังคำสั่งจาก Serial Port" ตลอดเวลา หมายความว่า Arduino จะทำหน้าที่เหมือน "เครื่องรับคำสั่งอัตโนมัติ" ที่นั่งนิ่ง ๆ และไม่ทำอะไรเลย จนกว่าจะมีคำสั่งส่งเข้ามาทางสาย USB</p>
+      <p>คำสั่งที่ส่งมานั้นไม่ได้มาเป็นคำว่า "หมุนเซอร์โวไปที่ 90 องศา" แบบเป็นตัวอักษร แต่จะถูกส่งมาเป็น "รหัสไบต์" (byte-level commands) ซึ่งใช้ภาษาพิเศษที่เรียกว่า Firmata Protocol เป็นภาษากลางระหว่าง Python และ Arduino</p>
+      <p>ตัวอย่างเช่น หาก Python ต้องการหมุนเซอร์โวไปที่ 90 องศา มันจะไม่ส่งคำว่า 90 ไปตรง ๆ แต่มันจะส่งรหัสเช่น [SET_PIN_MODE, 9, SERVO_MODE] แล้วตามด้วย [ANALOG_MESSAGE, 9, 90]</p>
+      <p>เมื่อ StandardFirmata รับข้อมูลเหล่านี้ มันจะรู้ทันทีว่า "คำสั่งนี้คือการสั่งให้ขา D9 ทำหน้าที่เป็นเซอร์โว แล้วหมุนไปที่ 90 องศา" แล้วจึงทำตามคำสั่งนั้นทันที สิ่งที่น่าทึ่งคือ ทุกอย่างนี้เกิดขึ้นในระดับไบต์ และมีความเร็วสูงมาก จึงทำให้การควบคุมจาก Python ดูเหมือนว่าเรากำลัง "รันโค้ดบน Arduino" ทั้งที่จริงแล้ว บอร์ดแค่ทำตามที่ Python สั่งผ่าน Serial เท่านั้น</p>
+      <div class="video-embed">
+        <iframe width="560" height="315" src="https://www.youtube.com/embed/tkvV_dNXYGM" title="Chapter 5 demo — controlling Arduino with PyFirmata2" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+      </div>
+      <h2 class="subheading">บทที่ 6 สรุปรวบยอด</h2>
+      <img class="lesson-image" src="https://static.wixstatic.com/media/5b6d8d_07f53b401dce40f9a6d318edb3246420~mv2.jpg/v1/crop/x_0,y_166,w_1278,h_460/fill/w_907,h_327,al_c,q_80,usm_0.66_1.00_0.01,enc_avif,quality_auto/Slide3_JPG.jpg" alt="Slide3.JPG — final-project pipeline diagram" loading="lazy">
+      <p>การเรียนรู้ทั้ง 5 บทเรียนที่ผ่านมา เปรียบได้กับการเตรียมเครื่องมือ, วางแผนการสร้าง และฝึกทักษะเฉพาะด้าน และตอนนี้ ถึงเวลาที่จะ "ประกอบทุกชิ้นส่วนเข้าด้วยกัน" เพื่อสร้างระบบจริงที่เห็นผลได้ชัดเจน นั่นคือ: <strong>Final Project: ระบบตรวจจับวัตถุและควบคุมเซอร์โวมอเตอร์แบบ Real-Time</strong> ระบบนี้จะทำให้คอมพิวเตอร์ของเราสามารถ:</p>
+      <ul>
+        <li>เปิดกล้อง → ตรวจจับวัตถุ (เช่น board_shield)</li>
+        <li>คำนวณตำแหน่งวัตถุในภาพ (center-x)</li>
+        <li>ส่งข้อมูลผ่าน ZMQ ไปยัง Node2</li>
+        <li>แปลงตำแหน่งเป็นองศา 0–180</li>
+        <li>สั่ง Arduino หมุนเซอร์โวให้ชี้ไปยังวัตถุที่ตรวจจับได้</li>
+      </ul>
+      <div class="video-embed">
+        <iframe width="560" height="315" src="https://www.youtube.com/embed/firmaCDS7SE" title="Chapter 6 demo — final real-time object-tracking project" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+      </div>
+      <h2 class="subheading">ภาคผนวก</h2>
+      <div class="appendix-grid">
+        <div class="appendix-item">
+          <h3>การติดตั้ง Python</h3>
+          <a href="https://youtu.be/j87HxNLRHWM" target="_blank" rel="noopener">https://youtu.be/j87HxNLRHWM</a>
+        </div>
+        <div class="appendix-item">
+          <h3>การติดตั้ง Visual Studio Code</h3>
+          <a href="https://youtu.be/0B0LSuiGVi8" target="_blank" rel="noopener">https://youtu.be/0B0LSuiGVi8</a>
+        </div>
+        <div class="appendix-item">
+          <h3>Vision: Detect object from webcam</h3>
+          <a href="https://github.com/chacharin/learn_python_yolo" target="_blank" rel="noopener">https://github.com/chacharin/learn_python_yolo</a>
+        </div>
+        <div class="appendix-item">
+          <h3>Communication: Transfer data</h3>
+          <a href="https://github.com/chacharin/learn_pyzmq" target="_blank" rel="noopener">https://github.com/chacharin/learn_pyzmq</a>
+        </div>
+        <div class="appendix-item">
+          <h3>Action: Control servo motor on Arduino board</h3>
+          <a href="https://github.com/chacharin/learn_pyfirmata2" target="_blank" rel="noopener">https://github.com/chacharin/learn_pyfirmata2</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</main>
+
+</body>
+</html>
